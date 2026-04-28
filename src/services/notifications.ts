@@ -8,7 +8,12 @@ export async function registerServiceWorker(): Promise<ServiceWorkerRegistration
   }
 }
 
-export async function showCareAlert(): Promise<'sent' | 'denied' | 'unsupported'> {
+export async function showCareAlert(
+  payload = {
+    title: 'High-risk patient update',
+    body: 'Neel Rao needs a pulmonary consult review today.',
+  },
+): Promise<'sent' | 'denied' | 'unsupported'> {
   if (!('Notification' in window) || !('serviceWorker' in navigator)) {
     return 'unsupported';
   }
@@ -24,16 +29,13 @@ export async function showCareAlert(): Promise<'sent' | 'denied' | 'unsupported'
   if (registration.active) {
     registration.active.postMessage({
       type: 'SHOW_NOTIFICATION',
-      payload: {
-        title: 'High-risk patient update',
-        body: 'Neel Rao needs a pulmonary consult review today.',
-      },
+      payload,
     });
     return 'sent';
   }
 
-  await registration.showNotification('High-risk patient update', {
-    body: 'Neel Rao needs a pulmonary consult review today.',
+  await registration.showNotification(payload.title, {
+    body: payload.body,
     tag: 'clinicaops-care-alert',
   });
   return 'sent';

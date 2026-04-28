@@ -1,7 +1,20 @@
 import { chartData } from '../data';
+import { useAppStore } from '../store/AppStore';
 
 export function AnalyticsPage() {
+  const { patients } = useAppStore();
   const max = Math.max(...chartData.flatMap((item) => [item.admissions, item.resolved]));
+  const avgRisk = Math.round(patients.reduce((total, patient) => total + patient.riskScore, 0) / patients.length);
+  const avgAdherence = Math.round(
+    patients.reduce((total, patient) => total + patient.adherence, 0) / patients.length,
+  );
+  const completionRate = Math.round(
+    (patients.filter((patient) => patient.actionCompleted).length / patients.length) * 100,
+  );
+  const cohorts = patients.reduce<Record<string, number>>((summary, patient) => {
+    summary[patient.program] = (summary[patient.program] ?? 0) + 1;
+    return summary;
+  }, {});
 
   return (
     <section className="page-stack">
@@ -10,6 +23,12 @@ export function AnalyticsPage() {
           <span className="eyebrow">Analytics</span>
           <h1>Care Delivery Trends</h1>
         </div>
+      </div>
+
+      <div className="analytics-kpis">
+        <article><span>Average risk</span><strong>{avgRisk}</strong><small>Weighted by active cohort</small></article>
+        <article><span>Adherence</span><strong>{avgAdherence}%</strong><small>Connected patient programs</small></article>
+        <article><span>Action completion</span><strong>{completionRate}%</strong><small>Live session workflow</small></article>
       </div>
 
       <div className="analytics-grid">
@@ -62,6 +81,20 @@ export function AnalyticsPage() {
           ))}
         </article>
       </div>
+
+      <article className="cohort-panel">
+        <div className="section-title">
+          <h2>Cohort Mix</h2>
+        </div>
+        <div className="cohort-grid">
+          {Object.entries(cohorts).map(([program, count]) => (
+            <div className="cohort-tile" key={program}>
+              <strong>{program}</strong>
+              <span>{count} patient{count > 1 ? 's' : ''}</span>
+            </div>
+          ))}
+        </div>
+      </article>
     </section>
   );
 }

@@ -1,9 +1,11 @@
 import { initializeApp } from 'firebase/app';
 import {
   getAuth,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
   type Auth,
+  type User,
   type UserCredential,
 } from 'firebase/auth';
 
@@ -36,4 +38,13 @@ export async function loginWithFirebase(
 export async function logoutFirebase(): Promise<void> {
   if (!auth) return;
   await signOut(auth);
+}
+
+export function subscribeToFirebaseAuth(callback: (user: User | null) => void): () => void {
+  if (!auth) {
+    callback(null);
+    return () => undefined;
+  }
+
+  return onAuthStateChanged(auth, callback);
 }

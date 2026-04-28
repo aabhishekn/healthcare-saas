@@ -4,14 +4,25 @@ A React + TypeScript B2B healthcare SaaS UI assignment covering authentication, 
 
 ## Features
 
-- Firebase Email/Password login with validation, error states, and session handling
+- Firebase Email/Password login with validation, error states, session restore, and logout handling
 - Dashboard page with operational metrics and care worklist
-- Analytics page with weekly care delivery trends and program health indicators
-- Patient details module with searchable patient data
+- Analytics page with weekly care delivery trends, cohort mix, and program health indicators
+- Patient details module with searchable patient data, severity filters, risk filters, and sorting
 - Grid and list patient views with a segmented view toggle
-- Service worker registration with a working local notification use case
-- Context + reducer state management across auth, navigation, filters, view mode, selected patient, and notification status
+- CSV export for filtered patient cohorts
+- Care workflow actions for completing patient next steps
+- Clinical notes on selected patient records
+- Service worker registration with a working contextual local notification use case
+- Context + reducer state management across auth, navigation, filters, view mode, selected patient, workflow actions, notes, and notification status
 - Responsive layouts for desktop, tablet, and mobile
+
+## Product Highlights
+
+- Priority worklist routes directly into the selected patient detail record
+- Dynamic KPI cards are derived from live patient state instead of fixed display values
+- Ops Pulse panel shows alert and open-task context across pages
+- Patient cards include risk, task load, and adherence so reviewers can scan operational urgency
+- Workflow changes are reflected immediately in dashboard and analytics metrics
 
 ## Tech Stack
 
@@ -63,3 +74,5 @@ npm run lint
 ## Notes
 
 The notification button in the app requests browser notification permission and sends a care alert through the registered service worker. Browser notification behavior can vary by browser and local permission settings.
+
+For deployment on Vercel or Netlify, add the same Firebase variables from `.env.example` to the hosting provider's environment variable settings before building.

@@ -18,6 +18,17 @@ body {
   min-height: 100vh;
 }
 
+.loading-screen {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  color: #334155;
+  background: #f8fafc;
+  font-weight: 800;
+}
+
 button,
 input {
   font: inherit;
@@ -204,6 +215,37 @@ label {
 
 .primary-button:disabled {
   opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.secondary-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 8px;
+  min-height: 40px;
+  padding: 0 12px;
+  font-weight: 800;
+}
+
+.secondary-button {
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  background: #ffffff;
+}
+
+.secondary-button.danger {
+  border-color: #fecdd3;
+  color: #be123c;
+  background: #fff1f2;
+}
+
+.text-button {
+  border: 0;
+  color: #0f766e;
+  background: transparent;
 }
 
 .app-shell {
@@ -275,8 +317,10 @@ label {
 }
 
 .main-content {
+  position: relative;
   min-width: 0;
   padding: 22px;
+  padding-right: 284px;
 }
 
 .topbar {
@@ -307,6 +351,7 @@ label {
 }
 
 .icon-button {
+  position: relative;
   width: 42px;
   height: 42px;
   border: 1px solid #e2e8f0;
@@ -315,6 +360,22 @@ label {
   place-items: center;
   color: #334155;
   background: #ffffff;
+}
+
+.button-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #e11d48;
+  font-size: 0.72rem;
+  font-weight: 900;
 }
 
 .profile {
@@ -341,6 +402,13 @@ label {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
 .eyebrow {
@@ -432,6 +500,34 @@ h2 {
   align-items: start;
 }
 
+.analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-kpis article,
+.cohort-panel {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.analytics-kpis article {
+  padding: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.analytics-kpis span,
+.analytics-kpis small {
+  color: #64748b;
+}
+
+.analytics-kpis strong {
+  font-size: 2rem;
+}
+
 .worklist,
 .insight-panel,
 .chart-panel,
@@ -452,12 +548,16 @@ h2 {
 }
 
 .worklist-row {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
   padding: 14px 0;
   border-bottom: 1px solid #edf2f7;
+  text-align: left;
+  color: inherit;
+  background: transparent;
 }
 
 .worklist-row:last-child {
@@ -467,6 +567,19 @@ h2 {
 .worklist-row div {
   display: grid;
   gap: 4px;
+}
+
+.worklist-row.clickable:hover {
+  color: #0f766e;
+}
+
+.risk-chip {
+  min-width: 42px;
+  text-align: center;
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #334155;
+  background: #f1f5f9;
 }
 
 .worklist-row span:not(.status) {
@@ -521,6 +634,13 @@ h2 {
   align-items: center;
   padding: 12px 0;
   color: #334155;
+}
+
+.insight-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
 }
 
 .bar-chart {
@@ -615,6 +735,29 @@ h2 {
   background: #0f766e;
 }
 
+.cohort-panel {
+  padding: 20px;
+}
+
+.cohort-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cohort-tile {
+  display: grid;
+  gap: 6px;
+  border-radius: 8px;
+  padding: 14px;
+  background: #f8fafc;
+}
+
+.cohort-tile span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
 .segmented-control {
   display: inline-flex;
   border: 1px solid #cbd5e1;
@@ -634,6 +777,33 @@ h2 {
 .segmented-control button.active {
   color: #ffffff;
   background: #0f766e;
+}
+
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  background: #ffffff;
+  color: #64748b;
+}
+
+.filter-bar select {
+  min-height: 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0 10px;
+  color: #334155;
+  background: #ffffff;
+}
+
+.filter-bar span {
+  margin-left: auto;
+  font-weight: 800;
+  color: #334155;
 }
 
 .patient-grid {
@@ -688,6 +858,33 @@ h2 {
 
 .patient-card p {
   margin-bottom: 0;
+}
+
+.adherence-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  color: #64748b;
+  font-size: 0.86rem;
+}
+
+.adherence-row strong {
+  color: #334155;
+}
+
+.mini-progress {
+  grid-column: 1 / -1;
+  height: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #e2e8f0;
+}
+
+.mini-progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #0f766e;
 }
 
 .detail-panel {
@@ -745,6 +942,68 @@ dd {
   margin: 8px 0 0;
   color: #475569;
   line-height: 1.5;
+}
+
+.detail-action {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.note-form {
+  margin-top: 16px;
+}
+
+.notes-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.notes-list p {
+  margin: 0;
+  border-left: 3px solid #0f766e;
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: #475569;
+  background: #f8fafc;
+  line-height: 1.45;
+}
+
+.notification-drawer {
+  position: fixed;
+  top: 98px;
+  right: 22px;
+  width: 240px;
+  display: grid;
+  gap: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+}
+
+.section-title.compact {
+  margin-bottom: 2px;
+}
+
+.pulse-row {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  color: #475569;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.pulse-row svg {
+  flex: 0 0 auto;
+  color: #0f766e;
+  margin-top: 2px;
 }
 
 @media (max-width: 1080px) {
@@ -807,6 +1066,12 @@ dd {
     padding: 16px;
   }
 
+  .notification-drawer {
+    position: static;
+    width: auto;
+    margin-top: 18px;
+  }
+
   .topbar,
   .page-header {
     align-items: stretch;
@@ -822,7 +1087,9 @@ dd {
   }
 
   .metric-grid,
-  .patient-grid {
+  .patient-grid,
+  .analytics-kpis,
+  .cohort-grid {
     grid-template-columns: 1fr;
   }
 
@@ -837,5 +1104,17 @@ dd {
 
   .bar {
     width: 12px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1280px) {
+  .main-content {
+    padding-right: 22px;
+  }
+
+  .notification-drawer {
+    position: static;
+    width: auto;
+    margin-top: 18px;
   }
 }
