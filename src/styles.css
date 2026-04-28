@@ -242,6 +242,11 @@ label {
   background: #fff1f2;
 }
 
+.secondary-button.full-width {
+  width: 100%;
+  min-height: 48px;
+}
+
 .text-button {
   border: 0;
   color: #0f766e;

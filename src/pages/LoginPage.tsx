@@ -38,6 +38,18 @@ export function LoginPage() {
     }
   }
 
+  function handleDemoAccess() {
+    setError('');
+    dispatch({
+      type: 'login',
+      payload: {
+        email: 'demo@clinicaops.com',
+        name: 'Demo Care Team',
+        provider: 'demo',
+      },
+    });
+  }
+
   return (
     <main className="login-page">
       <section className="login-visual">
@@ -107,6 +119,9 @@ export function LoginPage() {
           {error && <div className="form-error">{error}</div>}
           <button className="primary-button" disabled={loading} type="submit">
             {loading ? 'Signing in...' : 'Continue'}
+          </button>
+          <button className="secondary-button full-width" onClick={handleDemoAccess} type="button">
+            Open demo workspace
           </button>
         </form>
       </section>

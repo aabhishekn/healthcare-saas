@@ -71,6 +71,12 @@ Lint:
 npm run lint
 ```
 
+Run the browser smoke test:
+
+```bash
+npm run test:e2e
+```
+
 ## Notes
 
 The notification button in the app requests browser notification permission and sends a care alert through the registered service worker. Browser notification behavior can vary by browser and local permission settings.
